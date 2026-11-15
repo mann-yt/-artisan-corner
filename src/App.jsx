@@ -1,4 +1,6 @@
 
+import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+import ProductDetails from "./ProductDetails";
 import { useState, useEffect } from "react";
 import {
   Search, ShoppingBag, Heart, ArrowRight, Menu,
@@ -76,6 +78,7 @@ function App() {
   });
 
   return (
+  <BrowserRouter>
     <div className="store">
       <div className="announcement">
         <Sparkles size={14} />
@@ -110,6 +113,10 @@ function App() {
         </div>
       </header>
 
+      <Routes>
+  <Route
+    path="/"
+    element={
       <main>
         <section className="hero">
           <div className="hero-copy">
@@ -178,7 +185,9 @@ function App() {
             {visibleProducts.map((product) => (
               <article className="product-card" key={product.id}>
                 <div className="product-image">
-                  <img src={product.image} alt={product.name} />
+                  <Link to={`/product/${product.id}`} className="product-details-link">
+  <img src={product.image} alt={product.name} />
+</Link>
                   <span className="product-tag">{product.tag}</span>
                   <button className={`wishlist ${isWishlisted(product.id) ? "active" : ""}`} aria-label={`Wishlist ${product.name}`} onClick={() => toggleWishlist(product)}>
                     <Heart size={18} fill={isWishlisted(product.id) ? "currentColor" : "none"} />
@@ -186,7 +195,11 @@ function App() {
                 </div>
                 <div className="product-info">
                   <span className="seller">{product.seller}</span>
-                  <h3>{product.name}</h3>
+                  <h3>
+  <Link to={`/product/${product.id}`} className="product-title-link">
+    {product.name}
+  </Link>
+</h3>
                   <div className="product-bottom">
                     <strong>₹{product.price.toLocaleString("en-IN")}</strong>
                     <span className="rating"><Star size={13} fill="currentColor" /> 4.9</span>
@@ -219,7 +232,22 @@ function App() {
           </form>
           <small>No spam. Just handmade happiness.</small>
         </section>
-      </main>
+            </main>
+    }
+  />
+
+  <Route
+    path="/product/:id"
+    element={
+      <ProductDetails
+        products={products}
+        addToCart={addToCart}
+        toggleWishlist={toggleWishlist}
+        isWishlisted={isWishlisted}
+      />
+    }
+  />
+</Routes>
 
       <footer className="footer">
         <a className="brand" href="#">artisan<span>’</span>s corner<small>THE ART OF HANDMADE</small></a>
@@ -278,7 +306,8 @@ function App() {
           </div>
         </div>
       )}
-    </div>
+        </div>
+  </BrowserRouter>
   );
 }
 
