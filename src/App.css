@@ -1605,6 +1605,56 @@
   }
 }
 
+
+.auth-text-button {
+  background: transparent;
+  border: 0;
+  color: #a65f42;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.auth-forgot {
+  display: block;
+  margin: 15px 0 0 auto;
+  padding: 4px 0;
+  font-size: 14px;
+}
+
+.auth-notice {
+  padding: 12px 14px;
+  margin: 0 0 18px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.auth-notice.success {
+  color: #245a3a;
+  background: #edf7ef;
+  border: 1px solid #c8e6ce;
+}
+
+.auth-notice.error {
+  color: #8b2e2e;
+  background: #fff0ee;
+  border: 1px solid #f0c9c3;
+}
+
+.auth-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.auth-submit-link {
+  display: block;
+  margin-top: 14px;
+  text-decoration: none;
+}
+
 /* =================================
    ACCOUNT PROFILE PAGE
 ================================= */

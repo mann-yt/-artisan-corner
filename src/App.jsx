@@ -1,6 +1,7 @@
 import Account from "./Account";
 import ProtectedRoute from "./ProtectedRoute";
 import Auth from "./Auth";
+import PasswordReset from "./PasswordReset";
 import MakerDashboard from "./MakerDashboard";
 import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
 import ProductDetails from "./ProductDetails";
@@ -284,8 +285,9 @@ function App() {
     }
   }, [wishlist, user, authLoading]);
 
-  // Memoize the combined catalogue so wishlist loading only reruns
-  // when database products actually change.
+  // Combine database products with demo products, without duplicate names.
+  // Memoizing keeps this array stable until the Supabase catalogue changes,
+  // so effects that depend on it do not reload the wishlist on every render.
   const allProducts = useMemo(() => {
     const databaseProductNames = new Set(
       databaseProducts.map((product) => product.name.trim().toLowerCase())
@@ -886,6 +888,7 @@ function App() {
           />
 
           <Route path="/auth" element={<Auth />} />
+          <Route path="/reset-password" element={<PasswordReset />} />
 
           <Route
             path="/account"
