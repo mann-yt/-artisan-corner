@@ -91,7 +91,10 @@ export default function PasswordReset() {
             {error && <p className="auth-notice error" role="alert">{error}</p>}
             <form onSubmit={handleSubmit}>
               <div className="password-field">
+                <label className="visually-hidden" htmlFor="reset-new-password">New password</label>
                 <input
+                  id="reset-new-password"
+                  name="new_password"
                   type={showPassword ? "text" : "password"}
                   value={password}
                   onChange={(event) => setPassword(event.target.value)}
@@ -104,7 +107,10 @@ export default function PasswordReset() {
                   {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                 </button>
               </div>
+              <label className="visually-hidden" htmlFor="reset-confirm-password">Confirm new password</label>
               <input
+                id="reset-confirm-password"
+                name="confirm_password"
                 type="password"
                 value={confirmPassword}
                 onChange={(event) => setConfirmPassword(event.target.value)}

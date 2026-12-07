@@ -111,7 +111,10 @@ export default function Auth() {
 
         <form onSubmit={handleSubmit}>
           {isSignup && (
-            <input
+            <>
+              <label className="visually-hidden" htmlFor="auth-name">Full name</label>
+              <input
+              id="auth-name"
               type="text"
               name="name"
               placeholder="Full name"
@@ -119,10 +122,13 @@ export default function Auth() {
               onChange={handleChange}
               autoComplete="name"
               required
-            />
+              />
+            </>
           )}
 
+          <label className="visually-hidden" htmlFor="auth-email">Email address</label>
           <input
+            id="auth-email"
             type="email"
             name="email"
             placeholder="Email address"
@@ -134,7 +140,9 @@ export default function Auth() {
 
           {!isForgot && (
             <div className="password-field">
+              <label className="visually-hidden" htmlFor="auth-password">Password</label>
               <input
+                id="auth-password"
                 type={showPassword ? "text" : "password"}
                 name="password"
                 placeholder="Password"

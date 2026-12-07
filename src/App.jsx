@@ -712,12 +712,16 @@ function App() {
                       <Search size={18} />
                       <input
                         id="product-search"
+                        name="search"
+                        aria-label="Search handmade products"
                         value={search}
                         onChange={(event) => setSearch(event.target.value)}
                         placeholder="Search handmade products..."
                       />
                     </div>
                     <select
+                      id="product-category"
+                      name="category"
                       value={category}
                       onChange={(event) => setCategory(event.target.value)}
                       aria-label="Filter category"
@@ -850,7 +854,10 @@ function App() {
                       alert("Thanks for joining Artisan's Corner!");
                     }}
                   >
+                    <label className="visually-hidden" htmlFor="newsletter-email">Email address</label>
                     <input
+                      id="newsletter-email"
+                      name="email"
                       type="email"
                       placeholder="Your email address"
                       aria-label="Email address"
@@ -981,14 +988,18 @@ function App() {
                           Please <Link to="/auth">sign in</Link> before checkout.
                         </p>
                       )}
+                      <label className="visually-hidden" htmlFor="checkout-full-name">Full name</label>
                       <input
+                        id="checkout-full-name"
                         name="full_name"
                         placeholder="Full name"
                         defaultValue={user?.user_metadata?.full_name || ""}
                         required
                         maxLength={100}
                       />
+                      <label className="visually-hidden" htmlFor="checkout-phone">Phone number</label>
                       <input
+                        id="checkout-phone"
                         name="phone"
                         type="tel"
                         placeholder="Phone number"
@@ -996,7 +1007,9 @@ function App() {
                         minLength={8}
                         maxLength={20}
                       />
+                      <label className="visually-hidden" htmlFor="checkout-address">House / street / area</label>
                       <textarea
+                        id="checkout-address"
                         name="address_line1"
                         placeholder="House / street / area"
                         required
@@ -1004,10 +1017,14 @@ function App() {
                         rows={2}
                       />
                       <div className="checkout-form-grid">
-                        <input name="city" placeholder="City" required maxLength={80} />
-                        <input name="state" placeholder="State" required maxLength={80} />
+                        <label className="visually-hidden" htmlFor="checkout-city">City</label>
+                        <input id="checkout-city" name="city" placeholder="City" required maxLength={80} />
+                        <label className="visually-hidden" htmlFor="checkout-state">State</label>
+                        <input id="checkout-state" name="state" placeholder="State" required maxLength={80} />
                       </div>
+                      <label className="visually-hidden" htmlFor="checkout-postal-code">PIN / postal code</label>
                       <input
+                        id="checkout-postal-code"
                         name="postal_code"
                         placeholder="PIN / postal code"
                         required

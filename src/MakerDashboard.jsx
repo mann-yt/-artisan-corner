@@ -35,9 +35,36 @@ export default function MakerDashboard() {
     "Accessories",
   ];
 
+  // Convert Supabase product data into the format used by the app.
+  const formatProduct = (item) => ({
+    id: item.id,
+    name: item.name,
+    price: Number(item.price),
+    category: item.category,
+    description: item.description || "",
+    image: item.image_url || "",
+    stock_quantity: Number(item.stock_quantity ?? 0),
+    seller: item.maker_name || "Handmade Maker",
+    tag: "Handmade",
+  });
+
+  // Keep the existing homepage product integration working
+  // in this browser while Supabase stores the actual records.
+  const syncProducts = (products) => {
+    setMakerProducts(products);
+
+    localStorage.setItem(
+      "artisan-maker-products",
+      JSON.stringify(products)
+    );
+
+    window.dispatchEvent(
+      new Event("artisan-products-updated")
+    );
+  };
+
   // Load products belonging to the logged-in maker.
-  // The initial loading state is already true; refresh actions set it
-  // before calling this function so effects do not synchronously update state.
+  // Initial loading is already true; refresh actions set it before calling this function.
   const loadProducts = useCallback(async () => {
     try {
       const {
@@ -59,24 +86,7 @@ export default function MakerDashboard() {
 
       if (error) throw error;
 
-      const formattedProducts = (data || []).map((item) => ({
-        id: item.id,
-        name: item.name,
-        price: Number(item.price),
-        category: item.category,
-        description: item.description || "",
-        image: item.image_url || "",
-        stock_quantity: Number(item.stock_quantity ?? 0),
-        seller: item.maker_name || "Handmade Maker",
-        tag: "Handmade",
-      }));
-
-      setMakerProducts(formattedProducts);
-      localStorage.setItem(
-        "artisan-maker-products",
-        JSON.stringify(formattedProducts)
-      );
-      window.dispatchEvent(new Event("artisan-products-updated"));
+      syncProducts((data || []).map(formatProduct));
 
       const { data: orderData, error: orderError } = await supabase
         .from("marketplace_vendor_orders")
@@ -97,9 +107,7 @@ export default function MakerDashboard() {
   }, []);
 
   useEffect(() => {
-    // Defer the initial fetch to a microtask. This keeps the effect body
-    // focused on scheduling the external request rather than triggering
-    // state updates synchronously during the effect itself.
+    // Defer the initial fetch so the effect only schedules external work.
     let isActive = true;
 
     Promise.resolve().then(() => {
@@ -358,8 +366,10 @@ export default function MakerDashboard() {
           <h2>{editingId ? "Edit Product" : "Add New Product"}</h2>
 
           <form onSubmit={handleSubmit}>
-            <label>Product Name</label>
+            <label htmlFor="maker-product-name">Product Name</label>
             <input
+              id="maker-product-name"
+              name="name"
               required
               value={form.name}
               onChange={(e) =>
@@ -368,8 +378,10 @@ export default function MakerDashboard() {
               placeholder="e.g. Handmade Clay Vase"
             />
 
-            <label>Price (₹)</label>
+            <label htmlFor="maker-product-price">Price (₹)</label>
             <input
+              id="maker-product-price"
+              name="price"
               required
               type="number"
               min="1"
@@ -380,8 +392,10 @@ export default function MakerDashboard() {
               placeholder="Enter price"
             />
 
-            <label>Available Stock (units)</label>
+            <label htmlFor="maker-product-stock">Available Stock (units)</label>
             <input
+              id="maker-product-stock"
+              name="stock_quantity"
               required
               type="number"
               min="0"
@@ -393,8 +407,10 @@ export default function MakerDashboard() {
               placeholder="e.g. 10"
             />
 
-            <label>Category</label>
+            <label htmlFor="maker-product-category">Category</label>
             <select
+              id="maker-product-category"
+              name="category"
               value={form.category}
               onChange={(e) =>
                 setForm({ ...form, category: e.target.value })
@@ -407,8 +423,10 @@ export default function MakerDashboard() {
               ))}
             </select>
 
-            <label>Description</label>
+            <label htmlFor="maker-product-description">Description</label>
             <textarea
+              id="maker-product-description"
+              name="description"
               required
               value={form.description}
               onChange={(e) =>
@@ -417,8 +435,10 @@ export default function MakerDashboard() {
               placeholder="Describe your handmade creation..."
             />
 
-            <label>Upload Product Image (Max 2 MB)</label>
+            <label htmlFor="maker-product-image">Upload Product Image (Max 2 MB)</label>
             <input
+              id="maker-product-image"
+              name="image"
               type="file"
               accept="image/*"
               onChange={handleImageUpload}

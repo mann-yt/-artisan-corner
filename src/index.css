@@ -1,8 +1,9 @@
 
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@400;500;600;700&display=swap');
-
 :root {
-  font-family: 'DM Sans', sans-serif;
+  /* Local system-font stacks avoid external font requests and work offline. */
+  --font-body: "Segoe UI", Arial, sans-serif;
+  --font-display: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-family: var(--font-body);
   color: #29251f;
   background: #fffdf9;
   font-synthesis: none;

@@ -252,7 +252,10 @@ export default function ProductDetails({
             Reviews are available to signed-in customers who have completed a demo order for this product.
           </p>
 
+          <label htmlFor="review-name">Your name</label>
           <input
+            id="review-name"
+            name="name"
             type="text"
             placeholder="Your name"
             value={reviewName}
@@ -260,9 +263,11 @@ export default function ProductDetails({
             required
           />
 
-          <label>Your Rating</label>
+          <label htmlFor="review-rating">Your Rating</label>
 
           <select
+            id="review-rating"
+            name="rating"
             value={reviewRating}
             onChange={(e) =>
               setReviewRating(Number(e.target.value))
@@ -275,7 +280,10 @@ export default function ProductDetails({
             <option value={1}>⭐ - Poor</option>
           </select>
 
+          <label htmlFor="review-comment">Your review</label>
           <textarea
+            id="review-comment"
+            name="comment"
             placeholder="Share your experience with this product..."
             value={reviewComment}
             onChange={(e) =>
