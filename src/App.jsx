@@ -859,6 +859,7 @@ function App() {
                       id="newsletter-email"
                       name="email"
                       type="email"
+                      autoComplete="email"
                       placeholder="Your email address"
                       aria-label="Email address"
                       required
